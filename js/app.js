@@ -41,6 +41,30 @@ function showToast(msg, duration = 2800) {
   toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
 }
 
+async function copyTextWithFallback(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function updateSyncBadge(status, message = "") {
   appState.syncStatus = status;
   const dot = $("#sync-dot");
@@ -145,18 +169,76 @@ function renderLesson(lesson) {
   const listEl = $("#article-sentences");
   listEl.classList.toggle("blind-mode", appState.blindMode);
   listEl.innerHTML = sentences
-    .map(
-      (s, idx) => `
+    .map((s, idx) => {
+      const hasBreakdown = Array.isArray(s.breakdown) && s.breakdown.length > 0;
+      const breakdownHtml = hasBreakdown
+        ? `
+          <div class="sentence-breakdown hidden" id="breakdown-${idx}">
+            <ul class="breakdown-list">
+              ${s.breakdown
+                .map(
+                  (item) =>
+                    `<li class="breakdown-item"><span class="breakdown-part">${escapeHtml(item.part)}</span><span class="breakdown-note">${escapeHtml(item.note)}</span></li>`
+                )
+                .join("")}
+            </ul>
+            <div class="breakdown-footer">
+              <button type="button" class="btn-ghost" data-ask-idx="${idx}">📋 複製這句去問 Antigravity</button>
+            </div>
+          </div>
+        `
+        : "";
+      return `
       <li class="sentence-item" data-sentence-idx="${idx}">
         <div class="sentence-content">
           <p class="sentence-jp" data-blind-toggle="true">${renderRubyHtml(s.jp, reviewWords)}</p>
           <p class="sentence-zh ${appState.zhVisible ? "" : "hidden"}">${escapeHtml(s.zh)}</p>
         </div>
-        <button type="button" class="inline-play-btn" data-play-idx="${idx}" title="朗讀此句" aria-label="朗讀第 ${idx + 1} 句">🔊</button>
+        <div class="sentence-actions">
+          ${hasBreakdown ? `<button type="button" class="inline-play-btn inline-grammar-btn" data-grammar-idx="${idx}" aria-expanded="false" aria-controls="breakdown-${idx}" title="展開文法拆解" aria-label="展開第 ${idx + 1} 句文法拆解">💡</button>` : ""}
+          <button type="button" class="inline-play-btn" data-play-idx="${idx}" title="朗讀此句" aria-label="朗讀第 ${idx + 1} 句">🔊</button>
+        </div>
+        ${breakdownHtml}
       </li>
-    `
-    )
+    `;
+    })
     .join("");
+
+  // Toggle per-sentence grammar breakdown drawer
+  listEl.querySelectorAll("[data-grammar-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.grammarIdx);
+      const panel = listEl.querySelector(`#breakdown-${idx}`);
+      if (!panel) return;
+      const isNowOpen = panel.classList.toggle("hidden") === false;
+      btn.classList.toggle("active", isNowOpen);
+      btn.setAttribute("aria-expanded", String(isNowOpen));
+    });
+  });
+
+  // Copy sentence prompt for Antigravity follow-up question
+  listEl.querySelectorAll("[data-ask-idx]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.dataset.askIdx);
+      const s = sentences[idx];
+      if (!s) return;
+      const promptText = [
+        `請問《日語舟》${lesson.date} 這一句的文法：`,
+        `- 日文原句：${stripRubyToPlain(s.jp)}`,
+        `- 中文翻譯：${s.zh || ""}`,
+        `- 新聞背景：${lesson.headlineZh || ""}`,
+        `- 我的程度：N5 → N4`,
+        "",
+        "我不太懂這句的文法／助詞用法（請用白話舉例說明，並補充一個生活例句）：",
+      ].join("\n");
+      const ok = await copyTextWithFallback(promptText);
+      showToast(
+        ok
+          ? "已複製這句！直接貼給手機或電腦的 Antigravity 就能追問"
+          : "無法自動複製，請手動選取文字複製"
+      );
+    });
+  });
 
   // Blind mode tap to reveal individual sentence
   listEl.querySelectorAll("[data-blind-toggle]").forEach((p) => {

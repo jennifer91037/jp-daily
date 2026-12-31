@@ -90,6 +90,21 @@ def validate_lesson(path: Path, errors: list[str], warnings: list[str]) -> dict 
     for idx, s in enumerate(sentences):
         if not s.get("jp") or not s.get("zh"):
             errors.append(f"{rel}: article.sentences[{idx}] missing jp or zh")
+        bd = s.get("breakdown")
+        if bd is None:
+            warnings.append(f"{rel}: article.sentences[{idx}] missing optional 'breakdown'")
+        elif not isinstance(bd, list):
+            errors.append(f"{rel}: article.sentences[{idx}].breakdown must be a list")
+        else:
+            for b_idx, item in enumerate(bd):
+                if (
+                    not isinstance(item, dict)
+                    or not str(item.get("part", "")).strip()
+                    or not str(item.get("note", "")).strip()
+                ):
+                    errors.append(
+                        f"{rel}: article.sentences[{idx}].breakdown[{b_idx}] must have non-empty 'part' and 'note'"
+                    )
 
     # Vocab check
     vocab = data.get("vocab", [])
