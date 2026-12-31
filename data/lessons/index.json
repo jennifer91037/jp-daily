@@ -1,0 +1,17 @@
+{
+  "latest": "2026-12-31",
+  "lessons": [
+    {
+      "date": "2026-12-31",
+      "weekday": "四",
+      "issueNo": 1,
+      "category": "経済・生活",
+      "difficultyLabel": "N5 → N4 起步篇",
+      "headlinePlain": "日本のキャッシュレス決済、半分近くに — 46.3%（国内指標は58.0%）",
+      "headlineZh": "日本無現金支付逼近半數——國際指標達 46.3%，貼近日常消費的國內指標突破 58.0%",
+      "grammar": "〜ようになる",
+      "vocabWords": ["増える", "払う", "現金", "割合", "決済"],
+      "path": "data/lessons/2026-12-31.json"
+    }
+  ]
+}

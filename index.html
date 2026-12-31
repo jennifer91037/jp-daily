@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>日語舟 · N5→N4 每日日文練習</title>
+  <meta name="description" content="每天一則真實日本新聞，N5 骨架漸進往 N4：假名切換、聽力跟讀、5 單字 1 句型與跨裝置 SRS 複習測驗。" />
+  <meta name="theme-color" content="#2B5B58" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日語舟" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B5B58'/%3E%3Cpath d='M14 38c8 7 28 7 36 0l-5 9c-7 4-19 4-26 0z' fill='%23F7F5F0'/%3E%3Cpath d='M32 14v21l14-6z' fill='%23C86446'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="page-accent-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Editorial Control Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <path d="M5 20c5 4 17 4 22 0l-3 5c-4 2.5-12 2.5-16 0z" fill="#2B5B58"/>
+            <path d="M16 5v13l9-4z" fill="#C86446"/>
+            <path d="M14 8v10l-7-3z" fill="#4E8075"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">日語舟</span>
+          <span class="brand-sub">言葉の海を渡る・N5→N4</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <select id="lesson-select" class="ctrl-select" aria-label="選擇練習日期"></select>
+        <button id="toggle-furigana" class="ctrl-btn ctrl-btn-active" type="button" title="切換漢字假名顯示">
+          <span class="ctrl-icon">あ</span><span class="ctrl-label">假名：開</span>
+        </button>
+        <button id="open-library" class="ctrl-btn" type="button" title="查看單字句型複習庫">
+          <span class="ctrl-icon">📚</span><span class="ctrl-label">進度庫</span>
+        </button>
+        <button id="open-sync" class="ctrl-btn" type="button" title="GitHub 多裝置同步設定">
+          <span id="sync-dot" class="sync-dot sync-local" aria-hidden="true"></span>
+          <span id="sync-label" class="ctrl-label">本機模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app-main">
+    <div id="loading-state" class="status-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>正在為你準備今天的日語舟…</p>
+    </div>
+
+    <div id="error-state" class="status-card error-card hidden">
+      <p id="error-message">載入教材時發生問題。</p>
+      <button id="retry-load" class="btn-primary" type="button">重新載入</button>
+    </div>
+
+    <article id="lesson-container" class="hidden">
+      <!-- Page 1: Daily News Briefing -->
+      <section class="editorial-sheet" id="page-1" aria-label="今日新聞導讀">
+        <div class="sheet-meta-row">
+          <div class="sheet-meta-left">
+            <span class="date-pill" id="lesson-date-pill">2026.12.31 (四)</span>
+            <span class="issue-label" id="lesson-issue">Vol. 01</span>
+          </div>
+          <div class="sheet-meta-right">
+            <span class="level-badge" id="lesson-level">N5 → N4 起步篇</span>
+            <span class="streak-pill" id="streak-pill">連續 0 天</span>
+          </div>
+        </div>
+
+        <div class="headline-card">
+          <div class="headline-tags" id="headline-tags"></div>
+          <h1 class="headline-jp" id="headline-jp"></h1>
+          <p class="headline-zh" id="headline-zh"></p>
+          <div class="headline-source" id="headline-source"></div>
+        </div>
+
+        <!-- Review Words Banner (shown on Day 2+) -->
+        <div id="review-banner" class="review-banner hidden"></div>
+
+        <!-- News Lead + Listening Controls -->
+        <div class="lead-box">
+          <div class="audio-toolbar">
+            <div class="audio-toolbar-left">
+              <button id="btn-play-article" class="audio-btn audio-btn-primary" type="button">
+                ▶ 朗讀全文
+              </button>
+              <button id="btn-stop-audio" class="audio-btn hidden" type="button">
+                ■ 停止
+              </button>
+              <div class="rate-toggle" role="group" aria-label="播放語速">
+                <button type="button" class="rate-btn" data-rate="0.75">0.75x</button>
+                <button type="button" class="rate-btn active" data-rate="1">1.0x</button>
+              </div>
+            </div>
+            <div class="audio-toolbar-right">
+              <button id="btn-blind-mode" class="audio-btn" type="button">
+                🙈 盲聽模式
+              </button>
+              <button id="btn-toggle-zh" class="audio-btn" type="button">
+                漢 中文翻譯
+              </button>
+            </div>
+          </div>
+          <p class="tip-line" id="reading-tip">
+            💡 點擊單一漢字可偷看讀音（關閉假名時）；點擊每句右側 🔊 可單句跟讀。
+          </p>
+          <div id="speech-warning" class="speech-warning hidden">
+            此瀏覽器未提供日文語音引擎，建議使用 Safari、Chrome 或 Edge 體驗朗讀功能。
+          </div>
+
+          <ol id="article-sentences" class="article-sentences"></ol>
+        </div>
+
+        <div class="briefing-grid">
+          <div class="briefing-block">
+            <h2 class="section-heading">
+              <span class="sec-num">1</span> 這則新聞的三個重點
+            </h2>
+            <ul id="key-points-list" class="editorial-list"></ul>
+          </div>
+          <div class="briefing-block">
+            <h2 class="section-heading">
+              <span class="sec-num">2</span> 對生活與趨勢的影響
+            </h2>
+            <ul id="impact-list" class="editorial-list impact-list"></ul>
+            <p class="disclaimer-note">※ 內容為學習整理與趨勢觀察，非投資建議。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 2: Vocabulary & Grammar -->
+      <section class="editorial-sheet" id="page-2" aria-label="單字與句型">
+        <div class="sheet-section-header">
+          <h2 class="section-heading">
+            <span class="sec-num">3</span> 今日 <span id="vocab-count">5</span> 個新單字
+          </h2>
+          <span class="section-subnote">例句皆貼近日本真實生活與新聞語境</span>
+        </div>
+
+        <div id="vocab-grid" class="vocab-grid"></div>
+
+        <div class="grammar-section">
+          <div class="sheet-section-header">
+            <h2 class="section-heading">
+              <span class="sec-num">4</span> 今日 1 個 N5→N4 句型重點
+            </h2>
+            <span class="section-subnote" id="grammar-jlpt-tag">N4 核心</span>
+          </div>
+          <div id="grammar-card" class="grammar-card"></div>
+        </div>
+      </section>
+
+      <!-- Page 3: 5-Part Interactive Quiz -->
+      <section class="editorial-sheet" id="page-3" aria-label="吸收度全方位測驗">
+        <div class="sheet-section-header">
+          <h2 class="section-heading">
+            <span class="sec-num">5</span> 吸收度全方位測驗
+          </h2>
+          <span class="section-subnote">交卷後會自動更新單字熟悉度與下次複習日</span>
+        </div>
+
+        <div id="quiz-section"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>日語舟・每日 11:00 自動備妥新知｜可加入手機主畫面當作 App 使用</p>
+  </footer>
+
+  <!-- Learning Library Modal -->
+  <div id="library-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="library-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="library-title">📚 個人單字與句型進度庫</h3>
+          <p class="modal-sub">掌握度 Lv.1 → Lv.5（答對自動拉長間隔，答錯隔天再複習）</p>
+        </div>
+        <button class="modal-close" data-close-modal="library-modal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-row" id="library-stats"></div>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-filter="all">全部項目</button>
+          <button type="button" class="tab-btn" data-filter="due">待複習／需加強</button>
+          <button type="button" class="tab-btn" data-filter="mastered">已熟練 (Lv.3+)</button>
+        </div>
+        <div id="library-list" class="library-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Multi-Device Sync Modal -->
+  <div id="sync-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="sync-title">☁️ GitHub 多裝置進度同步</h3>
+          <p class="modal-sub">Token 只儲存在目前這台裝置的瀏覽器內，不會公開上傳。</p>
+        </div>
+        <button class="modal-close" data-close-modal="sync-modal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="sync-status-box" class="sync-status-box"></div>
+
+        <form id="sync-form" class="sync-form">
+          <label>
+            GitHub 使用者名稱（Owner）
+            <input type="text" id="sync-owner" placeholder="例如：your-name" autocomplete="off" />
+          </label>
+          <label>
+            Repository 名稱
+            <input type="text" id="sync-repo" placeholder="例如：jp-daily" autocomplete="off" />
+          </label>
+          <label>
+            Branch 分支
+            <input type="text" id="sync-branch" value="main" autocomplete="off" />
+          </label>
+          <label>
+            Fine-grained Personal Access Token（僅需此 Repo 的 Contents Read & Write）
+            <input type="password" id="sync-token" placeholder="github_pat_..." autocomplete="off" />
+          </label>
+
+          <div class="sync-btn-row">
+            <button type="submit" class="btn-primary">測試連線並同步</button>
+            <button type="button" id="btn-sync-clear" class="btn-secondary">清除設定</button>
+          </div>
+        </form>
+
+        <details class="sync-guide">
+          <summary>📖 第一次設定怎麼申請 1-Repo 專用 Token？（约 1 分鐘）</summary>
+          <ol>
+            <li>登入 GitHub → 右上頭像 → <strong>Settings</strong> → 左側最底 <strong>Developer settings</strong></li>
+            <li>點 <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong></li>
+            <li>Repository access 選 <strong>Only select repositories</strong>，只勾你的 <code>jp-daily</code></li>
+            <li>Permissions → Repository permissions → <strong>Contents</strong> 設為 <strong>Read and write</strong></li>
+            <li>按 Generate 後複製 Token，貼到上面欄位並按「測試連線並同步」即可！</li>
+          </ol>
+        </details>
+
+        <div class="backup-row">
+          <button type="button" id="btn-export-json" class="btn-ghost">⬇ 匯出進度 JSON</button>
+          <label class="btn-ghost file-btn">
+            ⬆ 匯入進度 JSON
+            <input type="file" id="input-import-json" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

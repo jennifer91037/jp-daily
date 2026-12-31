@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T22:15:00+08:00",
+  "learnerLevel": "N5->N4",
+  "streakDays": 0,
+  "lastStudyDate": null,
+  "items": {
+    "v_fueru": {
+      "id": "v_fueru",
+      "type": "vocab",
+      "word": "増える",
+      "reading": "ふえる",
+      "meaning": "增加",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    },
+    "v_harau": {
+      "id": "v_harau",
+      "type": "vocab",
+      "word": "払う",
+      "reading": "はらう",
+      "meaning": "付款、支付",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    },
+    "v_genkin": {
+      "id": "v_genkin",
+      "type": "vocab",
+      "word": "現金",
+      "reading": "げんきん",
+      "meaning": "現金",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    },
+    "v_wariai": {
+      "id": "v_wariai",
+      "type": "vocab",
+      "word": "割合",
+      "reading": "わりあい",
+      "meaning": "比例、比率",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    },
+    "v_kessai": {
+      "id": "v_kessai",
+      "type": "vocab",
+      "word": "決済",
+      "reading": "けっさい",
+      "meaning": "結帳、支付",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    },
+    "g01_youninaru": {
+      "id": "g01_youninaru",
+      "type": "grammar",
+      "word": "〜ようになる",
+      "reading": "ようになる",
+      "meaning": "變得能夠…／開始變得…",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2026-12-31",
+      "lastReviewed": null,
+      "nextReview": "2027-01-01"
+    }
+  },
+  "quizHistory": [],
+  "writingSubmissions": [],
+  "notes": []
+}
