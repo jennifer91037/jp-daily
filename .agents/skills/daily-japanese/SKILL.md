@@ -9,7 +9,7 @@ description: Generate authentic N5->N4 daily Japanese lessons (「日語舟」) 
 
 ---
 
-## Workflow A：產出今日練習（每日 11:00 排程 或 使用者手動點菜）
+## Workflow A：產出今日練習（每日 18:00 排程 或 使用者手動點菜）
 
 當使用者說「出今天的練習」、「加練一篇」、「想看日本娛樂／經濟／商業新聞」或由排程觸發時，依序執行：
 
