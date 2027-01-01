@@ -1,6 +1,18 @@
 {
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "lessons": [
+    {
+      "date": "2027-01-01",
+      "weekday": "五",
+      "issueNo": 2,
+      "category": "商業・生活トレンド",
+      "difficultyLabel": "N5 → N4 漸進篇",
+      "headlinePlain": "2026年ヒット商品1位は「目印チャーム」— 世界で2億個突破",
+      "headlineZh": "2026 年日本熱銷商品第 1 名「標記吊飾」——萬代系列全球出貨突破 2 億個，掀起隨身小物風潮",
+      "grammar": "〜てみる",
+      "vocabWords": ["商品", "選ぶ", "付ける", "人気", "流行"],
+      "path": "data/lessons/2027-01-01.json"
+    },
     {
       "date": "2026-12-31",
       "weekday": "四",

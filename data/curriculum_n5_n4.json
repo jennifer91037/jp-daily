@@ -4,7 +4,7 @@
   "description": "依照 N5 銜接到 N4 的難易度與使用頻率排序，每天取材真實日本新聞時依序挑選尚未介紹的句型，避免重複。",
   "patterns": [
     { "id": "g01_youninaru", "pattern": "〜ようになる", "level": "N4 入門", "meaning": "變得能夠…／開始變得…（狀態或能力的自然變化）", "status": "introduced", "introducedOn": "2026-12-31" },
-    { "id": "g02_temiru", "pattern": "〜てみる", "level": "N5 銜接", "meaning": "試試看做…", "status": "pending", "introducedOn": null },
+    { "id": "g02_temiru", "pattern": "〜てみる", "level": "N5 銜接", "meaning": "試試看做…", "status": "introduced", "introducedOn": "2027-01-01" },
     { "id": "g03_sugiru", "pattern": "〜すぎる", "level": "N4 入門", "meaning": "太…／過度…", "status": "pending", "introducedOn": null },
     { "id": "g04_yasui_nikui", "pattern": "〜やすい・〜にくい", "level": "N4 核心", "meaning": "容易…／不容易…", "status": "pending", "introducedOn": null },
     { "id": "g05_teshimau", "pattern": "〜てしまう", "level": "N4 核心", "meaning": "（不小心）…掉了／全部做完…", "status": "pending", "introducedOn": null },
