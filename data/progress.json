@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T15:17:33.317Z",
+  "updatedAt": "2027-01-01T10:52:25.394Z",
   "learnerLevel": "N5->N4",
-  "streakDays": 0,
-  "lastStudyDate": null,
+  "streakDays": 1,
+  "lastStudyDate": "2027-01-01",
   "items": {
     "v_fueru": {
       "id": "v_fueru",
@@ -24,12 +24,12 @@
       "word": "払う",
       "reading": "はらう",
       "meaning": "付款、支付",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-01",
+      "nextReview": "2027-01-04"
     },
     "v_genkin": {
       "id": "v_genkin",
@@ -50,12 +50,12 @@
       "word": "割合",
       "reading": "わりあい",
       "meaning": "比例、比率",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-01",
+      "nextReview": "2027-01-04"
     },
     "v_kessai": {
       "id": "v_kessai",
@@ -63,12 +63,12 @@
       "word": "決済",
       "reading": "けっさい",
       "meaning": "結帳、支付",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-01",
+      "nextReview": "2027-01-04"
     },
     "g01_youninaru": {
       "id": "g01_youninaru",
@@ -76,15 +76,29 @@
       "word": "〜ようになる",
       "reading": "ようになる",
       "meaning": "變得能夠…／開始變得…",
-      "level": 1,
-      "correct": 0,
+      "level": 3,
+      "correct": 2,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-01",
+      "nextReview": "2027-01-08"
     }
   },
-  "quizHistory": [],
-  "writingSubmissions": [],
+  "quizHistory": [
+    {
+      "date": "2026-12-31",
+      "score": 5,
+      "total": 5,
+      "timestamp": "2027-01-01T10:52:25.394Z"
+    }
+  ],
+  "writingSubmissions": [
+    {
+      "date": "2026-12-31",
+      "grammar": "〜ようになる",
+      "text": "もっとワインんを飲むようになります。",
+      "timestamp": "2027-01-01T10:52:25.394Z"
+    }
+  ],
   "notes": []
 }
