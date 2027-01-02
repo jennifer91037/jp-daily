@@ -1,5 +1,5 @@
 /**
- * Ruby markup helpers and Web Speech API Japanese player.
+ * Ruby markup helpers, Neural MP3 audio player, and upgraded Web Speech API fallback.
  * Ruby syntax used across all lesson JSON files: {漢字|かんじ}
  */
 
@@ -15,6 +15,22 @@ export function escapeHtml(str) {
 export function stripRubyToPlain(text) {
   if (!text) return "";
   return String(text).replace(/\{([^|{}]+)\|([^|{}]+)\}/g, "$1");
+}
+
+/**
+ * Clean Japanese text for TTS fallback so pauses happen naturally at Japanese punctuation.
+ */
+export function cleanTextForSpeech(rawText) {
+  if (!rawText) return "";
+  return stripRubyToPlain(rawText)
+    .replace(/[—―－–]+/g, "、")
+    .replace(/（/g, "、")
+    .replace(/）/g, "、")
+    .replace(/[「」]/g, "")
+    .replace(/[、]{2,}/g, "、")
+    .replace(/\s+/g, " ")
+    .replace(/^、+|、+$/g, "")
+    .trim();
 }
 
 /**
@@ -51,15 +67,37 @@ export function renderRubyHtml(text, reviewWords = []) {
   return html;
 }
 
+function scoreJapaneseVoice(v) {
+  const name = (v.name || "").toLowerCase();
+  let score = 0;
+  if (name.includes("neural") || name.includes("natural") || name.includes("online")) score += 100;
+  if (name.includes("nanami") || name.includes("keita") || name.includes("aoi") || name.includes("mayu")) score += 50;
+  if (name.includes("google 日本語")) score += 45;
+  if (name.includes("premium") || name.includes("enhanced") || name.includes("siri")) score += 40;
+  if (name.includes("otoya") || name.includes("o-ren") || name.includes("hattori")) score += 20;
+  if (name.includes("kyoko")) score += 10;
+  if (v.localService === false) score += 8;
+  return score;
+}
+
 export class SpeechPlayer {
   constructor() {
     this.rate = 1.0;
     this.voice = null;
     this.playingSequence = false;
     this.sequenceId = 0;
-    this.supported = typeof window !== "undefined" && "speechSynthesis" in window;
+    this.sequenceTimer = null;
+    this.clips = {};
+    this.manifestVoice = null;
+    this.supported = typeof window !== "undefined" && ("speechSynthesis" in window || typeof Audio !== "undefined");
+    this.ttsSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+    // Single persistent Audio element keeps iOS/iPadOS Safari autoplay unlocked across sentences
+    this.audioEl = typeof Audio !== "undefined" ? new Audio() : null;
+    if (this.audioEl) {
+      this.audioEl.preload = "auto";
+    }
 
-    if (this.supported) {
+    if (this.ttsSupported) {
       this.loadVoice();
       if (typeof window.speechSynthesis.addEventListener === "function") {
         window.speechSynthesis.addEventListener("voiceschanged", () => this.loadVoice());
@@ -69,39 +107,48 @@ export class SpeechPlayer {
     }
   }
 
+  async loadLessonAudio(date) {
+    this.clips = {};
+    this.manifestVoice = null;
+    if (!date) return { hasNeuralAudio: false, voice: null };
+    try {
+      const res = await fetch(`./audio/${encodeURIComponent(date)}/manifest.json?t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        return { hasNeuralAudio: false, voice: null };
+      }
+      const data = await res.json();
+      if (data && typeof data.clips === "object") {
+        this.clips = data.clips;
+        this.manifestVoice = data.voice || null;
+        return {
+          hasNeuralAudio: Object.keys(this.clips).length > 0,
+          voice: this.manifestVoice,
+        };
+      }
+    } catch {
+      // Quietly fall back to Web Speech API
+    }
+    return { hasNeuralAudio: false, voice: null };
+  }
+
   loadVoice() {
-    if (!this.supported) return null;
+    if (!this.ttsSupported) return null;
     const voices = window.speechSynthesis.getVoices() || [];
     const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
     if (jaVoices.length === 0) {
       this.voice = null;
       return null;
     }
-
-    const preferredNames = [
-      "Kyoko",
-      "Otoya",
-      "Google 日本語",
-      "Nanami",
-      "Haruka",
-      "O-Ren",
-      "Hattori",
-      "Ayumi",
-      "Ichiro",
-    ];
-    for (const name of preferredNames) {
-      const found = jaVoices.find((v) => v.name && v.name.includes(name));
-      if (found) {
-        this.voice = found;
-        return this.voice;
-      }
-    }
+    jaVoices.sort((a, b) => scoreJapaneseVoice(b) - scoreJapaneseVoice(a));
     this.voice = jaVoices[0];
     return this.voice;
   }
 
   hasJapaneseVoice() {
-    if (!this.supported) return false;
+    if (Object.keys(this.clips).length > 0) return true;
+    if (!this.ttsSupported) return false;
     const voices = window.speechSynthesis.getVoices() || [];
     return voices.length === 0 || voices.some((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
   }
@@ -111,13 +158,47 @@ export class SpeechPlayer {
   }
 
   setRate(rate) {
-    this.rate = Number(rate) === 0.75 ? 0.75 : 1.0;
+    const num = Number(rate);
+    if (num <= 0.78) this.rate = 0.75;
+    else if (num <= 0.92) this.rate = 0.85;
+    else this.rate = 1.0;
+
+    if (this.audioEl) {
+      this.audioEl.playbackRate = this.rate;
+      this.applyPreservePitch(this.audioEl);
+    }
+  }
+
+  applyPreservePitch(el) {
+    if ("preservesPitch" in el) el.preservesPitch = true;
+    if ("webkitPreservesPitch" in el) el.webkitPreservesPitch = true;
+    if ("mozPreservesPitch" in el) el.mozPreservesPitch = true;
+  }
+
+  getPauseMs() {
+    if (this.rate <= 0.75) return 750;
+    if (this.rate <= 0.85) return 650;
+    return 550;
   }
 
   stop() {
     this.sequenceId += 1;
     this.playingSequence = false;
-    if (this.supported) {
+    if (this.sequenceTimer) {
+      clearTimeout(this.sequenceTimer);
+      this.sequenceTimer = null;
+    }
+    if (this.audioEl) {
+      try {
+        this.audioEl.onended = null;
+        this.audioEl.onerror = null;
+        this.audioEl.pause();
+        this.audioEl.currentTime = 0;
+      } catch {
+        // Ignore audio reset errors
+      }
+    }
+    if (this.ttsSupported) {
       try {
         window.speechSynthesis.cancel();
       } catch {
@@ -126,14 +207,35 @@ export class SpeechPlayer {
     }
   }
 
-  speakText(rawText, onEnd = null) {
-    const plain = stripRubyToPlain(rawText).trim();
-    if (!plain || !this.supported) {
-      if (onEnd) onEnd();
+  _playAudioUrl(url, currentId, onEnd, onError) {
+    if (!this.audioEl) {
+      if (onError) onError();
+      return;
+    }
+    const el = this.audioEl;
+    el.onended = () => {
+      if (currentId === this.sequenceId && onEnd) onEnd();
+    };
+    el.onerror = () => {
+      if (currentId === this.sequenceId && onError) onError();
+    };
+    el.src = `./${url.replace(/^\.\//, "")}`;
+    el.playbackRate = this.rate;
+    this.applyPreservePitch(el);
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        if (currentId === this.sequenceId && onError) onError();
+      });
+    }
+  }
+
+  _speakUtterance(rawText, currentId, onEnd) {
+    const plain = cleanTextForSpeech(rawText);
+    if (!plain || !this.ttsSupported) {
+      if (currentId === this.sequenceId && onEnd) onEnd();
       return false;
     }
-    this.stop();
-    const currentId = this.sequenceId;
     const utter = new SpeechSynthesisUtterance(plain);
     utter.lang = "ja-JP";
     utter.rate = this.rate;
@@ -151,13 +253,40 @@ export class SpeechPlayer {
       window.speechSynthesis.speak(utter);
       return true;
     } catch {
-      if (onEnd) onEnd();
+      if (currentId === this.sequenceId && onEnd) onEnd();
       return false;
     }
   }
 
-  playSequence(sentences, onSentenceStart, onDone) {
-    if (!this.supported || !Array.isArray(sentences) || sentences.length === 0) {
+  speakClip(clipKey, fallbackRawText, onEnd = null) {
+    this.stop();
+    const currentId = this.sequenceId;
+    const url = clipKey ? this.clips[clipKey] : null;
+    if (url && this.audioEl) {
+      this._playAudioUrl(
+        url,
+        currentId,
+        () => {
+          if (currentId === this.sequenceId && onEnd) onEnd();
+        },
+        () => {
+          if (currentId !== this.sequenceId) return;
+          this._speakUtterance(fallbackRawText, currentId, onEnd);
+        }
+      );
+      return true;
+    }
+    return this._speakUtterance(fallbackRawText, currentId, onEnd);
+  }
+
+  speakText(rawText, onEnd = null) {
+    this.stop();
+    const currentId = this.sequenceId;
+    return this._speakUtterance(rawText, currentId, onEnd);
+  }
+
+  playSequence(items, onSentenceStart, onDone) {
+    if (!this.supported || !Array.isArray(items) || items.length === 0) {
       if (onDone) onDone();
       return;
     }
@@ -166,42 +295,39 @@ export class SpeechPlayer {
     this.playingSequence = true;
     let idx = 0;
 
+    const scheduleNext = () => {
+      if (currentId !== this.sequenceId || !this.playingSequence) return;
+      this.sequenceTimer = setTimeout(next, this.getPauseMs());
+    };
+
     const next = () => {
-      if (currentId !== this.sequenceId || !this.playingSequence) {
-        return;
-      }
-      if (idx >= sentences.length) {
+      if (currentId !== this.sequenceId || !this.playingSequence) return;
+      if (idx >= items.length) {
         this.playingSequence = false;
         if (onDone) onDone();
         return;
       }
       const sentenceIdx = idx;
-      const plain = stripRubyToPlain(sentences[sentenceIdx]).trim();
+      const entry = items[sentenceIdx];
+      const clipKey = typeof entry === "string" ? null : entry.clipKey;
+      const text = typeof entry === "string" ? entry : entry.text;
       idx += 1;
 
       if (onSentenceStart) onSentenceStart(sentenceIdx);
 
-      const utter = new SpeechSynthesisUtterance(plain);
-      utter.lang = "ja-JP";
-      utter.rate = this.rate;
-      const voice = this.voice || this.loadVoice();
-      if (voice) utter.voice = voice;
-
-      utter.onend = () => {
-        if (currentId !== this.sequenceId) return;
-        setTimeout(next, 260);
-      };
-      utter.onerror = () => {
-        if (currentId !== this.sequenceId) return;
-        this.playingSequence = false;
-        if (onDone) onDone();
-      };
-
-      try {
-        window.speechSynthesis.speak(utter);
-      } catch {
-        this.playingSequence = false;
-        if (onDone) onDone();
+      const url = clipKey ? this.clips[clipKey] : null;
+      if (url && this.audioEl) {
+        this._playAudioUrl(
+          url,
+          currentId,
+          scheduleNext,
+          () => {
+            if (currentId !== this.sequenceId) return;
+            this._speakUtterance(text, currentId, scheduleNext);
+          }
+        );
+      } else {
+        this._speakUtterance(text, currentId, scheduleNext);
       }
     };
 

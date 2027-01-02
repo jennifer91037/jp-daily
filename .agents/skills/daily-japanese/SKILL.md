@@ -54,15 +54,16 @@ description: Generate authentic N5->N4 daily Japanese lessons (「日語舟」) 
 - **`data/curriculum_n5_n4.json`**：把本次句型改為 `"status": "introduced"`、填入 `"introducedOn": "YYYY-MM-DD"`。
 - **`data/progress.json`**：**完整保留**既有 `items` 的 `level`/`correct`/`wrong`/`lastReviewed`/`quizHistory`/`writingSubmissions`，僅**新增**這次的 5 個新單字與 1 個新句型（初始 `level: 1`、`nextReview: 隔天`）。
 
-### 7. 驗證並推送
+### 7. 驗證、產生神經語音並推送
 1. 執行 `python3 scripts/validate_lesson.py`，**必須退出碼為 0** 才能繼續（若失敗立刻修正）。
-2. 若已設定 git remote `origin`：
+2. 若本機存在 `.venv/bin/python3`，執行 `.venv/bin/python3 scripts/generate_audio.py YYYY-MM-DD` 產生自然的日文神經語音 MP3（若在雲端環境無 `.venv` 則可略過，網頁會自動退回瀏覽器語音）。
+3. 若已設定 git remote `origin`：
    ```bash
-   git add data/
+   git add data/ audio/
    git commit -m "feat(lesson): add YYYY-MM-DD daily Japanese lesson"
    git push origin main
    ```
-3. 最後用繁體中文精簡回報：今日新聞主題與來源、5 個新單字、1 個句型、本篇回流複習的舊詞清單。
+4. 最後用繁體中文精簡回報：今日新聞主題與來源、5 個新單字、1 個句型、本篇回流複習的舊詞清單。
 
 ---
 

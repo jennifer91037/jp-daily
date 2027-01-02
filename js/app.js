@@ -156,13 +156,22 @@ function renderLesson(lesson) {
     reviewBanner.classList.add("hidden");
   }
 
-  // Speech support warning
+  // Speech support warning & load Neural MP3 manifest asynchronously
   const warn = $("#speech-warning");
   if (!speech.isSupported()) {
     warn.classList.remove("hidden");
   } else {
     warn.classList.add("hidden");
   }
+  const engineBadge = $("#audio-engine-badge");
+  if (engineBadge) engineBadge.classList.add("hidden");
+  speech.loadLessonAudio(lesson.date).then((info) => {
+    if (appState.lesson?.date !== lesson.date) return;
+    if (engineBadge && info.hasNeuralAudio) {
+      engineBadge.textContent = "🎙️ 真人神經語音";
+      engineBadge.classList.remove("hidden");
+    }
+  });
 
   // Lead article sentences
   const sentences = lesson.article?.sentences || [];
@@ -259,7 +268,7 @@ function renderLesson(lesson) {
       const li = listEl.querySelector(`[data-sentence-idx="${idx}"]`);
       li?.classList.add("speaking");
       $("#btn-stop-audio").classList.remove("hidden");
-      speech.speakText(s.jp, () => {
+      speech.speakClip(`s${idx}`, s.jp, () => {
         li?.classList.remove("speaking");
         $("#btn-stop-audio").classList.add("hidden");
       });
@@ -293,7 +302,7 @@ function renderLesson(lesson) {
             </div>
             <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
           </div>
-          <button type="button" class="inline-play-btn" data-speak="${escapeHtml(v.word)}" title="發音：${escapeHtml(v.word)}" aria-label="朗讀 ${escapeHtml(v.word)}">🔊</button>
+          <button type="button" class="inline-play-btn" data-clip-key="${escapeHtml(v.id.startsWith("v_") ? v.id : `v_${v.id}`)}" data-speak="${escapeHtml(v.word)}" title="發音：${escapeHtml(v.word)}" aria-label="朗讀 ${escapeHtml(v.word)}">🔊</button>
         </div>
 
         <div class="vocab-detail-row">
@@ -330,7 +339,7 @@ function renderLesson(lesson) {
               <div class="detail-zh">${escapeHtml(v.example?.zh || "")}</div>
               ${v.example?.contextNote ? `<div class="detail-zh" style="color:var(--sage);margin-top:2px;">💡 ${escapeHtml(v.example.contextNote)}</div>` : ""}
             </div>
-            <button type="button" class="inline-play-btn inline-play-btn-sm" data-speak="${escapeHtml(stripRubyToPlain(v.example?.jp || ""))}" title="朗讀例句">🔊</button>
+            <button type="button" class="inline-play-btn inline-play-btn-sm" data-clip-key="${escapeHtml(`${v.id.startsWith("v_") ? v.id : `v_${v.id}`}_ex`)}" data-speak="${escapeHtml(stripRubyToPlain(v.example?.jp || ""))}" title="朗讀例句">🔊</button>
           </div>
         </div>
       </div>
@@ -350,13 +359,13 @@ function renderLesson(lesson) {
       <div class="grammar-examples">
         ${(g.examples || [])
           .map(
-            (ex) => `
+            (ex, exIdx) => `
           <div class="grammar-ex-item">
             <div>
               <div class="detail-jp">${renderRubyHtml(ex.jp)}</div>
               <div class="detail-zh">${escapeHtml(ex.zh)}</div>
             </div>
-            <button type="button" class="inline-play-btn inline-play-btn-sm" data-speak="${escapeHtml(stripRubyToPlain(ex.jp))}" title="朗讀例句">🔊</button>
+            <button type="button" class="inline-play-btn inline-play-btn-sm" data-clip-key="g_ex${exIdx}" data-speak="${escapeHtml(stripRubyToPlain(ex.jp))}" title="朗讀例句">🔊</button>
           </div>
         `
           )
@@ -368,7 +377,12 @@ function renderLesson(lesson) {
   // Bind speak buttons in Page 2
   document.querySelectorAll("[data-speak]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      speech.speakText(btn.dataset.speak);
+      const clipKey = btn.dataset.clipKey;
+      if (clipKey) {
+        speech.speakClip(clipKey, btn.dataset.speak);
+      } else {
+        speech.speakText(btn.dataset.speak);
+      }
     });
   });
 
@@ -536,11 +550,14 @@ function wireGlobalControls() {
 
   // Audio toolbar
   $("#btn-play-article").addEventListener("click", () => {
-    const sentences = (appState.lesson?.article?.sentences || []).map((s) => s.jp);
-    if (sentences.length === 0) return;
+    const items = (appState.lesson?.article?.sentences || []).map((s, idx) => ({
+      clipKey: `s${idx}`,
+      text: s.jp,
+    }));
+    if (items.length === 0) return;
     $("#btn-stop-audio").classList.remove("hidden");
     speech.playSequence(
-      sentences,
+      items,
       (idx) => {
         clearSpeakingHighlight();
         const li = document.querySelector(`[data-sentence-idx="${idx}"]`);

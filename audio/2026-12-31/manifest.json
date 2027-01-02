@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-31",
+  "voice": "ja-JP-NanamiNeural",
+  "rate": "-5%",
+  "clips": {
+    "s0": "audio/2026-12-31/s0.mp3",
+    "s1": "audio/2026-12-31/s1.mp3",
+    "s2": "audio/2026-12-31/s2.mp3",
+    "s3": "audio/2026-12-31/s3.mp3",
+    "s4": "audio/2026-12-31/s4.mp3",
+    "s5": "audio/2026-12-31/s5.mp3",
+    "v_fueru": "audio/2026-12-31/v_fueru.mp3",
+    "v_fueru_ex": "audio/2026-12-31/v_fueru_ex.mp3",
+    "v_harau": "audio/2026-12-31/v_harau.mp3",
+    "v_harau_ex": "audio/2026-12-31/v_harau_ex.mp3",
+    "v_genkin": "audio/2026-12-31/v_genkin.mp3",
+    "v_genkin_ex": "audio/2026-12-31/v_genkin_ex.mp3",
+    "v_wariai": "audio/2026-12-31/v_wariai.mp3",
+    "v_wariai_ex": "audio/2026-12-31/v_wariai_ex.mp3",
+    "v_kessai": "audio/2026-12-31/v_kessai.mp3",
+    "v_kessai_ex": "audio/2026-12-31/v_kessai_ex.mp3",
+    "g_ex0": "audio/2026-12-31/g_ex0.mp3",
+    "g_ex1": "audio/2026-12-31/g_ex1.mp3",
+    "g_ex2": "audio/2026-12-31/g_ex2.mp3"
+  }
+}
