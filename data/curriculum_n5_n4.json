@@ -5,7 +5,7 @@
   "patterns": [
     { "id": "g01_youninaru", "pattern": "〜ようになる", "level": "N4 入門", "meaning": "變得能夠…／開始變得…（狀態或能力的自然變化）", "status": "introduced", "introducedOn": "2026-12-31" },
     { "id": "g02_temiru", "pattern": "〜てみる", "level": "N5 銜接", "meaning": "試試看做…", "status": "introduced", "introducedOn": "2027-01-01" },
-    { "id": "g03_sugiru", "pattern": "〜すぎる", "level": "N4 入門", "meaning": "太…／過度…", "status": "pending", "introducedOn": null },
+    { "id": "g03_sugiru", "pattern": "〜すぎる", "level": "N4 入門", "meaning": "太…／過度…", "status": "introduced", "introducedOn": "2027-01-02" },
     { "id": "g04_yasui_nikui", "pattern": "〜やすい・〜にくい", "level": "N4 核心", "meaning": "容易…／不容易…", "status": "pending", "introducedOn": null },
     { "id": "g05_teshimau", "pattern": "〜てしまう", "level": "N4 核心", "meaning": "（不小心）…掉了／全部做完…", "status": "pending", "introducedOn": null },
     { "id": "g06_kotoninaru", "pattern": "〜ことになる", "level": "N4 核心", "meaning": "決定了…（客觀規定、結果變成…）", "status": "pending", "introducedOn": null },

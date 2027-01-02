@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-02T06:08:31.670Z",
+  "updatedAt": "2027-01-02T10:49:00.000Z",
   "learnerLevel": "N5->N4",
   "streakDays": 2,
   "lastStudyDate": "2027-01-02",
@@ -160,6 +160,84 @@
       "introducedOn": "2027-01-01",
       "lastReviewed": "2027-01-02",
       "nextReview": "2027-01-09"
+    },
+    "v_bangumi": {
+      "id": "v_bangumi",
+      "type": "vocab",
+      "word": "番組",
+      "reading": "ばんぐみ",
+      "meaning": "節目（電視、廣播節目）",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
+    },
+    "v_housou": {
+      "id": "v_housou",
+      "type": "vocab",
+      "word": "放送",
+      "reading": "ほうそう",
+      "meaning": "播放、廣播、電視轉播",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
+    },
+    "v_shichouritsu": {
+      "id": "v_shichouritsu",
+      "type": "vocab",
+      "word": "視聴率",
+      "reading": "しちょうりつ",
+      "meaning": "收視率",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
+    },
+    "v_kashu": {
+      "id": "v_kashu",
+      "type": "vocab",
+      "word": "歌手",
+      "reading": "かしゅ",
+      "meaning": "歌手",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
+    },
+    "v_tanoshimu": {
+      "id": "v_tanoshimu",
+      "type": "vocab",
+      "word": "楽しむ",
+      "reading": "たのしむ",
+      "meaning": "享受、愉快地體驗",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
+    },
+    "g03_sugiru": {
+      "id": "g03_sugiru",
+      "type": "grammar",
+      "word": "〜すぎる",
+      "reading": "すぎる",
+      "meaning": "太…／過度…",
+      "level": 1,
+      "correct": 0,
+      "wrong": 0,
+      "introducedOn": "2027-01-02",
+      "lastReviewed": null,
+      "nextReview": "2027-01-03"
     }
   },
   "quizHistory": [

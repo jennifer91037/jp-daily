@@ -1,0 +1,26 @@
+{
+  "date": "2027-01-02",
+  "voice": "ja-JP-NanamiNeural",
+  "rate": "-5%",
+  "clips": {
+    "s0": "audio/2027-01-02/s0.mp3",
+    "s1": "audio/2027-01-02/s1.mp3",
+    "s2": "audio/2027-01-02/s2.mp3",
+    "s3": "audio/2027-01-02/s3.mp3",
+    "s4": "audio/2027-01-02/s4.mp3",
+    "s5": "audio/2027-01-02/s5.mp3",
+    "v_bangumi": "audio/2027-01-02/v_bangumi.mp3",
+    "v_bangumi_ex": "audio/2027-01-02/v_bangumi_ex.mp3",
+    "v_housou": "audio/2027-01-02/v_housou.mp3",
+    "v_housou_ex": "audio/2027-01-02/v_housou_ex.mp3",
+    "v_shichouritsu": "audio/2027-01-02/v_shichouritsu.mp3",
+    "v_shichouritsu_ex": "audio/2027-01-02/v_shichouritsu_ex.mp3",
+    "v_kashu": "audio/2027-01-02/v_kashu.mp3",
+    "v_kashu_ex": "audio/2027-01-02/v_kashu_ex.mp3",
+    "v_tanoshimu": "audio/2027-01-02/v_tanoshimu.mp3",
+    "v_tanoshimu_ex": "audio/2027-01-02/v_tanoshimu_ex.mp3",
+    "g_ex0": "audio/2027-01-02/g_ex0.mp3",
+    "g_ex1": "audio/2027-01-02/g_ex1.mp3",
+    "g_ex2": "audio/2027-01-02/g_ex2.mp3"
+  }
+}

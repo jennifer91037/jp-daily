@@ -1,6 +1,18 @@
 {
-  "latest": "2027-01-01",
+  "latest": "2027-01-02",
   "lessons": [
+    {
+      "date": "2027-01-02",
+      "weekday": "六",
+      "issueNo": 3,
+      "category": "エンタメ・年末文化",
+      "difficultyLabel": "N5 → N4 漸進篇",
+      "headlinePlain": "2026年「NHK紅白」視聴率40.5％ — 6年ぶりに40％超え",
+      "headlineZh": "2026 年「NHK 紅白歌合戦」收視率達 40.5%——時隔 6 年重返 40% 大關",
+      "grammar": "〜すぎる",
+      "vocabWords": ["番組", "放送", "視聴率", "歌手", "楽しむ"],
+      "path": "data/lessons/2027-01-02.json"
+    },
     {
       "date": "2027-01-01",
       "weekday": "五",
