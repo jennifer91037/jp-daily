@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T10:52:25.394Z",
+  "updatedAt": "2027-01-02T06:08:31.670Z",
   "learnerLevel": "N5->N4",
-  "streakDays": 1,
-  "lastStudyDate": "2027-01-01",
+  "streakDays": 2,
+  "lastStudyDate": "2027-01-02",
   "items": {
     "v_fueru": {
       "id": "v_fueru",
@@ -11,12 +11,12 @@
       "word": "増える",
       "reading": "ふえる",
       "meaning": "增加",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-05"
     },
     "v_harau": {
       "id": "v_harau",
@@ -37,12 +37,12 @@
       "word": "現金",
       "reading": "げんきん",
       "meaning": "現金",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2026-12-31",
-      "lastReviewed": null,
-      "nextReview": "2027-01-01"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-05"
     },
     "v_wariai": {
       "id": "v_wariai",
@@ -89,12 +89,12 @@
       "word": "商品",
       "reading": "しょうひん",
       "meaning": "商品、貨品",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2027-01-01",
-      "lastReviewed": null,
-      "nextReview": "2027-01-02"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-05"
     },
     "v_erabu": {
       "id": "v_erabu",
@@ -102,12 +102,12 @@
       "word": "選ぶ",
       "reading": "えらぶ",
       "meaning": "選擇、挑選、選出",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2027-01-01",
-      "lastReviewed": null,
-      "nextReview": "2027-01-02"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-05"
     },
     "v_tsukeru": {
       "id": "v_tsukeru",
@@ -128,12 +128,12 @@
       "word": "人気",
       "reading": "にんき",
       "meaning": "人氣、受歡迎",
-      "level": 1,
-      "correct": 0,
+      "level": 2,
+      "correct": 1,
       "wrong": 0,
       "introducedOn": "2027-01-01",
-      "lastReviewed": null,
-      "nextReview": "2027-01-02"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-05"
     },
     "v_ryuukou": {
       "id": "v_ryuukou",
@@ -154,12 +154,12 @@
       "word": "〜てみる",
       "reading": "てみる",
       "meaning": "試試看做…",
-      "level": 1,
-      "correct": 0,
+      "level": 3,
+      "correct": 2,
       "wrong": 0,
       "introducedOn": "2027-01-01",
-      "lastReviewed": null,
-      "nextReview": "2027-01-02"
+      "lastReviewed": "2027-01-02",
+      "nextReview": "2027-01-09"
     }
   },
   "quizHistory": [
@@ -168,6 +168,12 @@
       "score": 5,
       "total": 5,
       "timestamp": "2027-01-01T10:52:25.394Z"
+    },
+    {
+      "date": "2027-01-01",
+      "score": 7,
+      "total": 7,
+      "timestamp": "2027-01-02T06:08:31.669Z"
     }
   ],
   "writingSubmissions": [
@@ -176,6 +182,12 @@
       "grammar": "〜ようになる",
       "text": "もっとワインんを飲むようになります。",
       "timestamp": "2027-01-01T10:52:25.394Z"
+    },
+    {
+      "date": "2027-01-01",
+      "grammar": "〜てみる",
+      "text": "にんきのしょうひんはえらんでみます。",
+      "timestamp": "2027-01-02T06:08:31.669Z"
     }
   ],
   "notes": []
